@@ -602,6 +602,23 @@ body.papel .t-chips li b{color:#A8322B!important}
 @keyframes papPop{0%{transform:perspective(900px) rotateX(-82deg);opacity:0}55%{opacity:1}72%{transform:perspective(900px) rotateX(9deg)}86%{transform:perspective(900px) rotateX(-3deg)}100%{transform:none}}
 @keyframes papStamp{0%{transform:scale(1.8) rotate(-18deg);opacity:0}60%{transform:scale(.92) rotate(4deg);opacity:1}100%{transform:none}}
 
+
+/* ===== Nota de ruta: los mensajes del camino, legibles y en un solo lugar ===== */
+.nota{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(640px,calc(100% - 20px));z-index:4;background:#FBF6EA;color:#2B2119;border-radius:6px;border-left:6px solid var(--nc,#2E7BC4);box-shadow:0 2px 0 #D6C6A2,0 10px 24px rgba(0,0,0,.4);padding:9px 14px 8px;font:500 15px/1.4 var(--f-body);opacity:.97}
+.nota.in{animation:notaIn .45s cubic-bezier(.2,.8,.2,1) both}.nota.out{animation:notaOut .26s ease-in both}
+@keyframes notaIn{0%{transform:translateX(-50%) perspective(700px) rotateX(-80deg);opacity:0;transform-origin:50% 100%}70%{transform:translateX(-50%) perspective(700px) rotateX(6deg);opacity:1}100%{transform:translateX(-50%)}}
+@keyframes notaOut{to{transform:translateX(-50%) translateY(8px);opacity:0}}
+.nota .nh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.nota .nk{font:800 11px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--nc,#2E7BC4)}.nota .nn{font:400 17px var(--f-display);color:#2B2119}
+.nota .nt{margin:2px 0 0;font-size:15.5px}.nota .nl{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:2px;font-size:14.5px}.nota .nl li{display:flex;gap:8px;align-items:baseline}.nota .nl li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--lc);box-shadow:0 0 0 1px rgba(0,0,0,.25);transform:translateY(-1px)}.nota .nl li.more::before{display:none}
+.nota .nm{margin:6px 0 0;padding:6px 10px;border-radius:4px;background:#EEF6EC;color:#1F4A2E;font-size:14.5px;border-left:3px solid #2F8A55}.nota .nm b{color:#2F8A55}
+.nota .nfoot{display:flex;gap:6px;align-items:center;margin-top:6px}.nota .nbar{flex:1;height:4px;border-radius:3px;background:#E6DABD;overflow:hidden}.nota .nbar i{display:block;height:100%;background:var(--nc,#2E7BC4);transition:width .1s linear}
+.nota .nbt2{font:700 12.5px var(--f-body);background:#F4ECD8;color:#2B2119;border:1px solid #D2C3A2;border-radius:6px;padding:4px 9px;cursor:pointer;min-height:30px}.nota .nbt2:hover{border-color:#8A6A3A}.nota .nbt2:focus-visible{outline:2px solid #B8862F;outline-offset:2px}.nota .nbt2[aria-pressed=true]{background:#F2C230}
+.nota.pinned{box-shadow:0 0 0 2px #F2C230,0 10px 24px rgba(0,0,0,.4)}
+@media (max-width:760px){ .nota{position:static;transform:none;width:auto;margin:6px 0 0;font-size:14px;animation:none!important}.nota .nt{font-size:14.5px}.nota .nm,.nota .nl{font-size:13.5px} }
+body.fs .nota{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:min(640px,calc(100% - 16px))}
+@media (orientation:landscape){body.has-touch.fs .nota{bottom:auto;top:calc(8px + env(safe-area-inset-top,0px))}}
+@media (orientation:portrait){body.has-touch.fs .nota{bottom:10px;top:auto;width:calc(100% - 20px)}}
+@media (prefers-reduced-motion:reduce){.nota.in,.nota.out{animation:none}}
 @keyframes papRise{0%{transform:perspective(700px) rotateX(-88deg);opacity:0}60%{opacity:1;transform:perspective(700px) rotateX(10deg)}82%{transform:perspective(700px) rotateX(-4deg)}100%{transform:none}}
 @keyframes papUnfold{0%{transform:perspective(900px) rotateY(-80deg);opacity:0}65%{opacity:1;transform:perspective(900px) rotateY(8deg)}100%{transform:none}}
 @keyframes papCrease{0%{opacity:.55}100%{opacity:0}}
@@ -1861,7 +1878,7 @@ function moveY(e){
 function shortTxt(t){ t=String(t||''); const i=t.search(/\.\s/); if(i>14) t=t.slice(0,i); if(t.length>52){ t=t.slice(0,52); t=t.slice(0,Math.max(30,t.lastIndexOf(' ')))+'…'; } return t; }
 function addText(x,y,txt,col){ if(S.collect){ if(txt) S.collect.push({txt:String(txt),col:col||'#fff'}); return; } if(!txt) return; S.texts=S.texts||[]; const t=shortTxt(txt);
   if(S.texts.some(q=>q.txt===t&&q.life>20)) return; const live=S.texts.filter(q=>q.life>12); if(live.length>=3) live[0].life=Math.min(live[0].life,12);
-  let k=0; while(k<4&&S.texts.some(q=>q.life>20&&Math.abs(q.y-y)<14&&Math.abs(q.x-x)<150)){ y-=15; k++; } S.texts.push({x,y,txt:t,col:col||'#fff',life:90,max:90}); }
+  let k=0; while(k<4&&S.texts.some(q=>q.life>20&&Math.abs(q.y-y)<14&&Math.abs(q.x-x)<150)){ y-=15; k++; } S.texts.push({x,y,txt:t,col:col||'#fff',life:150,max:150}); }
 function toast(title,text){ S.toast={title,text,life:440}; }
 let tipShown=null;
 function syncTip(){ const el=document.getElementById('tip'); if(!el) return; const t=S.toast;
@@ -2006,7 +2023,7 @@ function pulseExtras(p){
     else addText(p.x-40,p.y-58,'₿ '+(d>=0?'subió +':'bajó ')+d+': vale '+C.v,d>=0?'#FFE18A':'#FFC7BF'); }
 }
 function addShock(n,c,q){ eco.shocks=eco.shocks||[]; eco.shocks.push({n,c,q}); }
-function doPulse(){ S.collect=[]; const s0=salud(); try{ doPulse0(); } finally { const L=S.collect; const ds=salud()-s0; if(ds&&L) L.push({txt:'Salud financiera '+(ds>0?'+':'')+ds+' (queda en '+salud()+')',col:ds>0?'#BFF5CF':'#FF9A8C'}); S.collect=null; S.qn=(S.qn||0)+1; if(L&&L.length){ S.qcard={t:0,n:S.qn,lines:L}; snd&&0; } } }
+function doPulse(){ S.collect=[]; const s0=salud(); try{ doPulse0(); } finally { const L=S.collect; const ds=salud()-s0; if(ds&&L) L.push({txt:'Salud financiera '+(ds>0?'+':'')+ds+' (queda en '+salud()+')',col:ds>0?'#BFF5CF':'#FF9A8C'}); S.collect=null; S.qn=(S.qn||0)+1; if(L&&L.length){ notaPush({kind:'quincena',title:'Quincena '+S.qn,lines:L}); } } }
 function drawQCard(){ const Q=S.qcard; if(!Q||S.mode!=='play'&&S.mode!=='pause') return; const life=Math.max(240,120+Q.lines.length*45); Q.t++; if(Q.t>life){ S.qcard=null; return; }
   const a=Math.min(1,Q.t/10,(life-Q.t)/30), w=214, x=W-w-8, lines=[]; ctx.save(); ctx.font='700 6.6px Figtree, sans-serif';
   Q.lines.forEach(l=>{ const words=l.txt.split(' '); let cur=''; const out=[]; words.forEach(wd=>{ const t2=cur?cur+' '+wd:wd; if(ctx.measureText(t2).width>w-22&&cur){ out.push(cur); cur=wd; } else cur=t2; }); if(cur) out.push(cur); out.slice(0,2).forEach((o,i)=>lines.push({t:o,col:l.col,first:i===0})); });
@@ -4648,7 +4665,7 @@ function draw(){
   drawDeco(th); drawArenaBack(); try{ drawHoyos(); drawViajeWorld(); drawPostal(); }catch(e){} S.plabels=[]; drawPlats(th); drawTiles(th); try{ drawPapelEdges(); }catch(e){} drawArenaFloor(); { const by=S.L.rows*T; if(by<S.camY+H){ ctx.fillStyle=th.earth; ctx.fillRect(0,by,W,S.camY+H-by+2); ctx.fillStyle='rgba(0,0,0,.18)'; ctx.fillRect(0,by,W,S.camY+H-by+2); } } drawEnts(); drawArenaFront(); drawPlatLabels(); drawHiker(); drawPigFx(); drawWorldHazards(); drawBusy(); try{ drawMedBag(); drawInflHud(); drawRecargas(); drawHoyoHud(); drawViajeFront(); drawPlata(); try{ drawDeudaVillana(); }catch(e){} }catch(e){} drawFront();
   S.pops.forEach(q=>{ const k=1-q.life/14; ctx.globalAlpha=1-k; ctx.save(); ctx.globalCompositeOperation='lighter'; drop(q.x-S.cam,q.y-k*10,1+k*0.8,'#8EE0FF'); ctx.restore(); }); ctx.globalAlpha=1;
   S.parts.forEach(q=>{ ctx.globalAlpha=Math.min(1,q.life/20); ctx.fillStyle=q.col; if(q.conf){ ctx.save(); ctx.translate(q.x-S.cam,q.y); ctx.rotate(q.rot+=0.2); ctx.fillRect(-2,-1,4,2.4); ctx.restore(); } else if(q.dust){ ctx.beginPath(); ctx.arc(q.x-S.cam,q.y,q.r*(1.4-q.life/40),0,7); ctx.fill(); } else ctx.fillRect(q.x-S.cam,q.y,3,3); }); ctx.globalAlpha=1;
-  ctx.font='700 8.5px Figtree, sans-serif'; ctx.textAlign='center';
+  ctx.font='800 10px Figtree, sans-serif'; ctx.textAlign='center';
   S.texts.forEach(q=>{ const age=(q.max||90)-q.life, a=Math.min(1,q.life/22,age/6)*0.92; const tw=ctx.measureText(q.txt).width+12, x=Math.max(tw/2+4,Math.min(W-tw/2-4,q.x-S.cam)), y=q.y+(age<6?(6-age)*0.8:0);
     if(papelOn()){ const ink=mix(q.col,'#2A1A10',.62), rot=((q.x*7)%5-2.5)*.006, pop=age<8?1-Math.sin(age/8*Math.PI)*.25*(1-age/8):1; ctx.save(); ctx.translate(x,y-2.5); ctx.rotate(rot); ctx.scale(1,pop); ctx.globalAlpha=a; ctx.fillStyle='rgba(28,16,6,.25)'; ctx.fillRect(-tw/2+1.2,-5.2,tw,13); ctx.fillStyle='#F7EFDC'; ctx.beginPath(); ctx.moveTo(-tw/2,-6.5); ctx.lineTo(tw/2,-6.5); ctx.lineTo(tw/2-1,6.5); ctx.lineTo(-tw/2+1,6.5); ctx.closePath(); ctx.fill(); ctx.fillStyle='rgba(217,164,65,.55)'; ctx.fillRect(-7,-9,14,4.5); ctx.fillStyle=q.col; ctx.fillRect(-tw/2,-6.5,2.4,13); ctx.fillStyle=ink; ctx.fillText(q.txt,2,2.5); ctx.restore(); return; }
     ctx.globalAlpha=a*0.85; ctx.fillStyle='rgba(10,18,24,.62)'; rr(x-tw/2,y-9,tw,13,6.5); ctx.fill(); ctx.globalAlpha=a; ctx.fillStyle=q.col; ctx.beginPath(); ctx.arc(x-tw/2+5,y-2.5,1.8,0,7); ctx.fill(); ctx.fillText(q.txt,x+2,y); });
@@ -5128,7 +5145,7 @@ function askQuiz(mentor){
   const base={q,opts,exp,order:shuffle(idx),reveal:true,tags:['Mundo '+(wi+1),CURR[wi].comp,CURR[wi].g],hint:Dif().hint?'Pista: ya quitamos una respuesta incorrecta.':''};
   if(mentor){
     quizCard(Object.assign(base,{eyebrow:'Prueba del Mentor',head:`<div class="eyebrow">${esc(LV[S.li].name)}</div><h2>${S.li===15?'Prueba del Gran Mentor':S.li===23?'Prueba de la Resiliencia':S.li===31?'Prueba del Constructor':'Prueba del Mentor'}</h2><p class="muted">Tu ingreso pasivo ya cubre tu costo de vida. Un mentor enseña lo que sabe: responde bien para alcanzar la libertad financiera.</p>`,
-      onAnswer:ok=>{ eco.stats.quizN++; if(ok){ eco.stats.quizOk++; eco.mentorTest=true; if(S.li===15) eco.granMentor=true; if(S.li===23) eco.resiliente=true; if(S.li===31) eco.constructor=true; } },
+      onAnswer:ok=>{ eco.stats.quizN++; if(ok){ eco.stats.quizOk++; eco.mentorTest=true; if(S.li===15) eco.granMentor=true; if(S.li===23) eco.resiliente=true; if(S.li===31) eco.pruebaConstructor=true; } },
       nextLabel:'Continuar',
       onNext:ok=>{ if(ok) return ending();
         openOv(`<div class="eyebrow">Prueba del Mentor</div><h2>Casi</h2><p>Un mentor también aprende de sus errores. Puedes intentar con otra carta o volver al campamento a repasar.</p><div class="foot"><button class="btn gold" type="button" id="bAgain">Otra carta</button><button class="btn alt" type="button" id="bBack">Volver al campamento</button></div>`);
@@ -7046,7 +7063,7 @@ CURR.push(
  {ra:'Aplico la economía circular para gastar menos y hacer crecer mi patrimonio.',comp:'Administrar',g:'Guía 4',ev:'Llegó con el patrimonio de la meta.',ok:()=>REQ[28]()[0]},
  {ra:'Ahorro y presto en comunidad con reglas y cuentas claras.',comp:'Gestionar',g:'Guía 5',ev:'Llegó con salud financiera de 60 o más.',ok:()=>salud()>=60},
  {ra:'Emprendo con flujo de caja, formalidad y comercio justo.',comp:'Gestionar',g:'Guía 6',ev:'Su ingreso de activos cubre su costo de vida.',ok:()=>ingresoAct()>=costo()},
- {ra:'Construyo un legado: cuido la paz, el ambiente y enseño lo que aprendí.',comp:'Gestionar',g:'Guía 7',ev:'Patrimonio, salud y huella verde altos y Prueba del Constructor aprobada.',ok:()=>REQ[31]()[0]&&!!eco.constructor});
+ {ra:'Construyo un legado: cuido la paz, el ambiente y enseño lo que aprendí.',comp:'Gestionar',g:'Guía 7',ev:'Patrimonio, salud y huella verde altos y Prueba del Constructor aprobada.',ok:()=>REQ[31]()[0]&&!!eco.pruebaConstructor});
 RETOS.push(
  ()=>({t:'¿Por dónde empezar?',x:'Tienes 20 monedas para reconstruir tu casa.',opts:[
   {l:'Todo en una cocina nueva y bonita',fx:()=>'Quedó linda la cocina… pero sin techo llueve adentro. Lo esencial primero.'},
@@ -7268,7 +7285,7 @@ function buildMapBg4(){ const cv2=document.createElement('canvas'); cv2.width=W*
   // el color vuelve de izquierda a derecha
   c.save(); c.globalCompositeOperation='saturation'; const sat=c.createLinearGradient(0,0,W,0); sat.addColorStop(0,'rgba(128,128,128,.85)'); sat.addColorStop(.45,'rgba(128,128,128,.35)'); sat.addColorStop(.8,'rgba(128,128,128,0)'); c.fillStyle=sat; c.fillRect(0,0,W,H); c.restore();
   MAPBG4=cv2; }
-MEDALLAS.push({id:'reconstruccion',n:'Constructor de paz',d:'Termina La Reconstrucción y aprueba la Prueba del Constructor',c:()=>!!eco.constructor});
+MEDALLAS.push({id:'reconstruccion',n:'Constructor de paz',d:'Termina La Reconstrucción y aprueba la Prueba del Constructor',c:()=>!!eco.pruebaConstructor});
 /* ================= NIDOS DE GASTOS HORMIGA: la fuente de las hormigas ================= */
 const NIDO_K=[
  {n:'Nido del tinto diario',s:'TINTO',x:'Un tinto y una empanada de 4.000 pesos al día son más de 100.000 pesos al mes.'},
@@ -9385,8 +9402,8 @@ const DEUDA_FRASES=['¿Y la cuota de este mes?','Los intereses no descansan…',
 function deudaTotal(){ try{ return (eco.debts||[]).reduce((s,d)=>s+Math.max(0,d.saldo||0),0); }catch(e){ return 0; } }
 function deudaTick(p){ const D=deudaTotal(), V=S.villana||(S.villana={x:p.x-220,y:p.y-30,a:0,t:0,dicho:null,dt:0,prev:D,libre:false});
   if(D>0){ V.a=Math.min(1,V.a+.02); if(V.a>.6&&!V.tip){ V.tip=1; try{ learn('villana'); }catch(e){} } const dist=Math.max(54,230-D*9), tx=p.x-dist, ty=p.y-22+Math.sin(S.t*.04)*6; V.x+=(tx-V.x)*.035; V.y+=(ty-V.y)*.05; V.t++;
-    if(V.dt>0) V.dt--; else if(V.t%(60*14)===90){ V.dicho=DEUDA_FRASES[(Math.floor(V.t/840)+S.li)%DEUDA_FRASES.length]; V.dt=200; }
-    if(D>V.prev+.5&&V.a>.5){ V.dicho='¡Uy, crecí! Ahora me debes más.'; V.dt=170; } }
+    if(V.dt>0) V.dt--; else if(V.t%(60*14)===90){ V.dicho=DEUDA_FRASES[(Math.floor(V.t/840)+S.li)%DEUDA_FRASES.length]; V.dt=340; }
+    if(D>V.prev+.5&&V.a>.5){ V.dicho='¡Uy, crecí! Ahora me debes más.'; V.dt=300; } }
   else { if(V.prev>0&&V.a>.4){ stampAt(p.x+p.w/2,p.y-12,'¡LIBRE!','escapaste de La Deuda'); snd('gate'); for(let i=0;i<26;i++) S.parts.push({x:V.x,y:V.y,vx:(Math.random()-.5)*5,vy:-1-Math.random()*4,life:70,col:i%3?'#EFE6D2':'#3A2440',conf:true,rot:Math.random()*6}); addText(p.x-70,p.y-44,'¡Pagaste todo! La Deuda se deshizo en papelitos.','#BFF5CF'); V.a=0; }
     V.a=Math.max(0,V.a-.05); }
   V.prev=D; }
@@ -9414,7 +9431,7 @@ function drawDeudaVillana(){ const V=S.villana; if(!V||V.a<=.02||!S.p) return; c
   ctx.save(); ctx.globalAlpha=V.a; ctx.font='800 6px Figtree, sans-serif'; ctx.textAlign='center'; ctx.fillStyle='rgba(42,24,48,.85)'; const lw=ctx.measureText('LA DEUDA').width+8; ctx.fillRect(x-lw/2,y+20*s,lw,8); ctx.fillStyle='#F2C230'; ctx.fillText('LA DEUDA',x,y+20*s+6);
   if(V.dicho&&V.dt>0){ ctx.globalAlpha=V.a*Math.min(1,V.dt/20); ctx.font='700 7px Figtree, sans-serif'; const tw=ctx.measureText(V.dicho).width+12, bx=Math.max(4,Math.min(W-tw-4,x-tw/2)), by=y-40*s; ctx.fillStyle='#FBF6EA'; ctx.fillRect(bx,by,tw,13); ctx.beginPath(); ctx.moveTo(x-3,by+13); ctx.lineTo(x+3,by+13); ctx.lineTo(x,by+18); ctx.fill(); ctx.strokeStyle='#3A2440'; ctx.lineWidth=.8; ctx.strokeRect(bx,by,tw,13); ctx.fillStyle='#3A2440'; ctx.fillText(V.dicho,bx+tw/2,by+9.4); }
   ctx.restore(); ctx.textAlign='left'; }
-{ const _slV=startLevel; startLevel=function(li){ _slV(li); const D=deudaTotal(); S.villana=null; if(D>0&&S.p){ S.villana={x:S.p.x-240,y:S.p.y-30,a:0,t:0,dicho:'Volví. ¿Y lo que me debes?',dt:240,prev:D}; } }; }
+{ const _slV=startLevel; startLevel=function(li){ _slV(li); const D=deudaTotal(); S.villana=null; if(D>0&&S.p){ S.villana={x:S.p.x-240,y:S.p.y-30,a:0,t:0,dicho:'Volví. ¿Y lo que me debes?',dt:340,prev:D}; } }; }
 TIPS.villana={t:'La Deuda',g:'Deudas',x:'Mientras debas algo, La Deuda te sigue: entre más debes, más grande se pone y más cerca camina. Cuando pagas todo, se deshace. La forma de escapar es pagar primero las deudas más caras.'};
 
 
@@ -9429,6 +9446,98 @@ function popOpen(o,wx,big){ if(!papelOn()||!S.p) return 1; if(reduced) return 1;
 function popPuff(x,y,w){ for(let i=0;i<7;i++) S.parts.push({x:x+(Math.random()-.5)*w,y:y-2,vx:(Math.random()-.5)*2.2,vy:-1-Math.random()*2.2,life:34,col:i%2?'#F4ECD8':'#D9C8A4',conf:true,rot:Math.random()*6}); }
 // pieza doblada: una pestaña de cartón acostada con su línea de pliegue
 function popFolded(x,fy,w){ ctx.save(); ctx.fillStyle='rgba(30,18,6,.25)'; ctx.fillRect(x+1,fy-1.4,w,3.4); ctx.fillStyle='#EFE4CC'; ctx.fillRect(x,fy-3,w,3.2); ctx.fillStyle='#D2C3A2'; ctx.fillRect(x,fy-1,w,1); ctx.strokeStyle='rgba(120,90,50,.45)'; ctx.lineWidth=.5; ctx.setLineDash([2,2]); ctx.beginPath(); ctx.moveTo(x+2,fy-2.2); ctx.lineTo(x+w-2,fy-2.2); ctx.stroke(); ctx.setLineDash([]); ctx.restore(); }
+
+try{ if(!localStorage.getItem('rf-medfix1')){ const M=JSON.parse(localStorage.getItem('rac-medallas')||'{}'); if(M.reconstruccion){ delete M.reconstruccion; localStorage.setItem('rac-medallas',JSON.stringify(M)); try{ if(typeof MED==='object') delete MED.reconstruccion; }catch(e){} } localStorage.setItem('rf-medfix1','1'); } }catch(e){}
+/* ================= NOTAS DE RUTA: mensajes que se pueden leer y que enseñan =================
+   Antes, las frases largas flotaban sobre el senderista, cortadas y por un segundo y medio. Ahora:
+   · cerca del evento solo queda una etiqueta corta (el número: +3, −2…);
+   · la frase completa va a una "nota de ruta" fija, siempre en el mismo lugar (abajo), con letra real de la página,
+     que dura lo que toma leerla (más si es larga), hace fila si llegan varias y se detiene al pasar el puntero;
+   · la primera vez en la partida que aparece un tema (deuda, interés, inflación, impuestos…), la nota agrega
+     "Lo que aprendes", una idea corta de educación financiera;
+   · todo queda guardado en la Bitácora, que se abre con un botón y pausa el juego. */
+const NOTA={q:[],cur:null,left:0,dur:1,hist:[],pin:false,hover:false,gap:0};
+const MICRO=[
+ [/gota a gota|gota/i,'gota','El gota a gota es ilegal y cobra intereses altísimos. Si necesitas plata, busca una entidad vigilada o una cooperativa.'],
+ [/datacr[eé]dito|reportad/i,'datacredito','DataCrédito guarda tu historial de pagos. Pagar a tiempo sube tu puntaje y te abre créditos más baratos.'],
+ [/estafa|pir[aá]mide|falso|demasiado bueno/i,'estafa','Si prometen ganancias altas, rápidas y seguras, es estafa. Verifica quién es antes de entregar dinero.'],
+ [/tarjeta/i,'tarjeta','Con la tarjeta de crédito paga el total cada mes: pagar solo el mínimo alarga la deuda y multiplica los intereses.'],
+ [/inter[eé]s/i,'interes','El interés es el precio del dinero prestado: en las deudas juega en tu contra; en el ahorro y la inversión, a tu favor.'],
+ [/deud|cuota|debes/i,'deuda','Una deuda es plata del futuro que gastas hoy. Paga primero la más cara y no pidas prestado para pagar otra deuda.'],
+ [/colch[oó]n/i,'colchon','El efectivo escondido se pierde, se daña y la inflación le quita valor. Guárdalo en una entidad vigilada.'],
+ [/₿|cripto|billetera/i,'cripto','Las criptomonedas suben y bajan muchísimo: solo inviertes lo que puedes perder, y la clave se guarda muy bien.'],
+ [/inflaci[oó]n|precios? (sube|subi)/i,'inflacion','La inflación hace que con la misma plata compres menos. Invertir ayuda a que tu dinero no pierda valor.'],
+ [/impuesto|renta|dian/i,'impuestos','Los impuestos pagan lo que es de todos. Declarar a tiempo cuesta menos que una multa con intereses.'],
+ [/seguro/i,'seguro','Un seguro cambia un gasto pequeño y seguro por protección ante un golpe grande.'],
+ [/hormiga|tinto|gaseosa|empanada|chicle/i,'hormiga','Los gastos hormiga son pequeños, pero sumados al mes son plata de verdad. Anotarlos es el primer paso.'],
+ [/alcanc[ií]a|ahorr/i,'ahorro','Págate primero: separa el ahorro apenas recibes plata, antes de gastar en otra cosa.'],
+ [/activo|arriendo|renta pasiva|ingreso de activos/i,'activo','Un activo pone dinero en tu bolsillo. Entre más ingresos de activos tengas, menos dependes del sueldo.'],
+ [/emergencia|imprevist/i,'emergencia','El fondo de emergencia es solo para imprevistos: lo ideal son de 3 a 6 meses de gastos básicos.'],
+ [/presupuesto|50\/30\/20/i,'presupuesto','Un presupuesto decide a dónde va cada peso antes de gastarlo: 50 % necesidades, 30 % gustos, 20 % futuro.'],
+ [/patrimonio/i,'patrimonio','Patrimonio = lo que tienes − lo que debes. Es la medida real de tu riqueza, no lo que ganas.'],
+ [/salud financiera/i,'salud','La salud financiera mide si tus cuentas aguantan: ahorro, deudas bajo control y un colchón para imprevistos.'],
+ [/salario|sueldo|trabajo|empleo/i,'ingreso','El sueldo es tu primer ingreso, pero cambiar tiempo por dinero tiene límite: usa parte para crear activos.']];
+function notaMicro(txt){ if(!eco) return ''; eco.ml=eco.ml||{}; for(const [re,k,x] of MICRO){ if(re.test(txt)&&!eco.ml[k]){ eco.ml[k]=1; return x; } } return ''; }
+function notaDur(n){ const ch=(n.title||'').length+(n.text||'').length+(n.lines||[]).reduce((s,l)=>s+l.txt.length,0)+(n.micro||'').length; return Math.max(4200,Math.min(14000,2800+ch*60)); }
+// lo que se repite no vuelve a interrumpir: queda en la bitácora, y a la tercera vez llega un consejo para cortarlo
+const ACCION=[
+ [/datacr[eé]dito|reportad/i,'Llevas varias quincenas reportado en DataCrédito: lo que te queda no alcanza para las cuotas. Paga primero las cuotas y recorta gustos hasta ponerte al día.'],
+ [/sin fondos|acuerdo de pago/i,'Cuando no alcanza para la cuota, el acuerdo de pago te salva hoy pero la deuda sube. Guarda en la alcancía antes de que llegue la quincena.'],
+ [/hormiga|culona|nido/i,'Las culonas siguen cargando tu plata: destruye los nidos para cortar el hábito de los gastos hormiga.'],
+ [/rob|ladr[oó]n|llev[oó] una moneda/i,'Te siguen quitando monedas de la mano: guárdalas en la alcancía o el banco, allí están protegidas.'],
+ [/salud financiera.*-|baj/i,'Tu salud financiera sigue bajando: ahorra un poco cada quincena y no tomes deudas nuevas para que suba.'],
+ [/muerte financiera/i,'La Muerte Financiera te alcanza cuando tu salud financiera está baja: ahorra, paga primero las deudas caras y ten un colchón para imprevistos.'],
+ [/deud|cuota|inter[eé]s/i,'La deuda crece cada quincena. Para frenarla: no pidas más prestado y paga primero la más cara (avalancha) o la más pequeña (bola de nieve).']];
+function notaNorm(t){ return String(t||'').toLowerCase().replace(/[−+-]?\s?\$?\d[\d.,]*/g,'#').replace(/\s+/g,' ').trim(); }
+function notaMala(n){ return n.kind==='quincena'||/^#(FF|EE|F4A|C9)/i.test(n.col||'')||/reportad|pérdida|perdiste|sin fondos|rob|multa|baj[oó]/i.test(n.text||''); }
+function notaPush(n){ if(!n||(!n.text&&!(n.lines&&n.lines.length))) return; const key=(n.title||'')+'|'+(n.text||'');
+  if(NOTA.cur&&NOTA.cur._k===key) return; if(NOTA.q.some(m=>m._k===key)) return; n._k=key;
+  const all=(n.text||'')+' '+(n.lines||[]).map(l=>l.txt).join(' '), nk=(n.kind==='quincena'?'Q|':'')+notaNorm(n.kind==='quincena'?all:(n.text||''));
+  NOTA.seen=NOTA.seen||{}; const sv=NOTA.seen[nk]||(NOTA.seen[nk]={c:0,t:0,w:-1}); sv.c++; const now=Date.now();
+  const repetida=n.kind!=='concepto'&&sv.w===S.li&&now-sv.t<(n.kind==='quincena'?40000:45000);
+  n.w=S.li; n.ts=now; NOTA.hist.push(n); if(NOTA.hist.length>120) NOTA.hist.shift();
+  if(repetida){ n.silent=1; if(sv.c===3&&notaMala(n)){ const a=ACCION.find(([re])=>re.test(all)); notaPush({kind:'consejo',title:'Consejo del Mentor',text:a?a[1]:'Esto se está repitiendo. Abre la Bitácora para ver qué lo causa y pregúntale al Mentor qué hacer.'}); } notaCount(); return; }
+  sv.t=now; sv.w=S.li; if(!n.micro) n.micro=notaMicro(all);
+  const pr={concepto:0,consejo:1,quincena:2,info:3}; const i=NOTA.q.findIndex(m=>(pr[m.kind]??3)>(pr[n.kind]??3)); if(i>=0) NOTA.q.splice(i,0,n); else NOTA.q.push(n);
+  // si se acumulan muchas, las informativas más viejas van directo a la bitácora (no se pierden)
+  while(NOTA.q.length>4){ const i=NOTA.q.findIndex(m=>m.kind==='info'); if(i<0) break; NOTA.q.splice(i,1); }
+  notaCount(); }
+function notaEl(){ let el=document.getElementById('nota'); if(!el){ const st=document.getElementById('stage'); if(!st) return null; el=document.createElement('div'); el.id='nota'; el.className='nota'; el.setAttribute('role','status'); el.setAttribute('aria-live','polite'); el.hidden=true;
+    el.innerHTML='<div class="nh"><span class="nk"></span><span class="nn"></span></div><div class="nc"></div><div class="nfoot"><span class="nbar"><i></i></span><button type="button" class="nbt2" data-a="pin">Fijar</button><button type="button" class="nbt2" data-a="next">Siguiente ›</button><button type="button" class="nbt2" data-a="log">Bitácora</button></div>';
+    st.appendChild(el); el.onmouseenter=()=>NOTA.hover=true; el.onmouseleave=()=>NOTA.hover=false;
+    el.querySelector('[data-a=pin]').onclick=e=>{ NOTA.pin=!NOTA.pin; e.currentTarget.textContent=NOTA.pin?'Soltar':'Fijar'; e.currentTarget.setAttribute('aria-pressed',NOTA.pin); el.classList.toggle('pinned',NOTA.pin); try{ cv.focus({preventScroll:true}); }catch(_){} };
+    el.querySelector('[data-a=next]').onclick=()=>{ NOTA.left=0; NOTA.pin=false; el.classList.remove('pinned'); el.querySelector('[data-a=pin]').textContent='Fijar'; try{ cv.focus({preventScroll:true}); }catch(_){} };
+    el.querySelector('[data-a=log]').onclick=openBitacora; }
+  return el; }
+const NCOL={concepto:'#5B4BB0',consejo:'#B8862F',quincena:'#B8862F',info:'#2E7BC4',bueno:'#2F8A55',malo:'#A8322B'};
+function notaShow(n){ const el=notaEl(); if(!el) return; NOTA.cur=n; NOTA.dur=Math.max(3800,notaDur(n)*(NOTA.q.length>=4?.6:NOTA.q.length>=2?.78:1)); NOTA.left=NOTA.dur;
+  const kind=n.kind==='info'?(/^#(BF|8E|A7|9F)|^#(62|2F|3F)/i.test(n.col||'')?'bueno':/^#(FF|EE|F4A|C9)/i.test(n.col||'')?'malo':'info'):n.kind;
+  el.style.setProperty('--nc',NCOL[kind]||NCOL.info); el.dataset.k=kind;
+  el.querySelector('.nk').textContent=n.kind==='concepto'?'Nuevo concepto':n.kind==='consejo'?'Consejo del Mentor':n.kind==='quincena'?'Cuentas de la quincena':kind==='bueno'?'Buena decisión':kind==='malo'?'Ojo con esto':'Nota de ruta';
+  el.querySelector('.nn').textContent=n.title&&n.kind!=='quincena'&&n.kind!=='consejo'?n.title.replace(/^Nuevo concepto · /,''):(n.kind==='quincena'?n.title:'');
+  const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let h=''; if(n.text) h+='<p class="nt">'+esc2(n.text)+'</p>';
+  if(n.lines) h+='<ul class="nl">'+n.lines.slice(0,7).map(l=>'<li style="--lc:'+esc2(l.col||'#9DB0B8')+'">'+esc2(l.txt)+'</li>').join('')+(n.lines.length>7?'<li class="more">… y '+(n.lines.length-7)+' más en la Bitácora</li>':'')+'</ul>';
+  if(n.micro) h+='<p class="nm"><b>Lo que aprendes:</b> '+esc2(n.micro)+'</p>';
+  el.querySelector('.nc').innerHTML=h; el.hidden=false; el.classList.remove('out'); el.classList.add('in'); void el.offsetWidth; notaCount(); }
+function notaCount(){ const el=document.getElementById('nota'); if(!el) return; const b=el.querySelector('[data-a=next]'); if(b){ b.hidden=!NOTA.q.length; b.textContent='Siguiente ('+NOTA.q.length+') ›'; } const lg=el.querySelector('[data-a=log]'); if(lg) lg.textContent='Bitácora ('+NOTA.hist.length+')'; }
+function notaLoop(){ const el=document.getElementById('nota'); const playing=S&&(S.mode==='play')&&ov.hidden&&!document.hidden;
+  if(el&&NOTA.cur){ const vis=S&&(S.mode==='play'||S.mode==='pause'); if(!vis&&!el.hidden) el.hidden=true; else if(vis&&el.hidden&&!el.classList.contains('out')) el.hidden=false; }
+  if(NOTA.cur){ if(playing&&!NOTA.pin&&!NOTA.hover) NOTA.left-=100; const bar=el&&el.querySelector('.nbar i'); if(bar) bar.style.width=Math.max(0,NOTA.left/NOTA.dur*100)+'%';
+    if(NOTA.left<=0){ NOTA.cur=null; if(el){ el.classList.add('out'); setTimeout(()=>{ if(!NOTA.cur) el.hidden=true; },260); } NOTA.gap=3; } }
+  else if(NOTA.gap>0) NOTA.gap--;
+  else if(NOTA.q.length&&playing) notaShow(NOTA.q.shift()); }
+setInterval(notaLoop,100);
+function openBitacora(){ const was=S.mode==='play'; if(was) S.mode='pause'; const nm=i=>(LV[i]&&LV[i].name)||'';
+  const rows=NOTA.hist.slice().reverse().map(n=>{ const t=new Date(n.ts), hh=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+    return `<div class="item" style="align-items:flex-start"><span class="m" style="min-width:42px">${hh}${n.silent?'<br><small>repetida</small>':''}</span><span class="n"><b>${esc(n.kind==='concepto'?'Concepto · '+(n.title||'').replace(/^Nuevo concepto · /,''):n.kind==='quincena'?n.title:'Mundo '+(n.w+1)+' · '+nm(n.w))}</b><br>${n.text?esc(n.text):''}${n.lines?n.lines.map(l=>'· '+esc(l.txt)).join('<br>'):''}${n.micro?`<br><span style="color:#2F8A55"><b>Lo que aprendes:</b> ${esc(n.micro)}</span>`:''}</span></div>`; }).join('');
+  openOv(`<div class="eyebrow">Bitácora de la ruta</div><h2>Todo lo que te ha pasado</h2><p class="muted">Cada nota del camino queda guardada aquí, con la idea de educación financiera que deja. La más reciente va primero.</p><div class="sec">${rows||'<p class="muted">Todavía no hay notas.</p>'}</div><div class="row" style="margin-top:12px"><button class="btn" id="bBitOk" type="button">Seguir subiendo</button></div>`,true);
+  document.getElementById('bBitOk').onclick=()=>{ closeOv(); if(was) S.mode='play'; }; }
+// las frases largas dejan de flotar sobre el senderista: allí queda solo el número; la frase va a la nota
+{ const _at=addText; addText=function(x,y,txt,col){ if(S.collect) return _at(x,y,txt,col); if(!txt) return; const s=String(txt).trim();
+    if(s.length<=26) return _at(x,y,s,col); const m=s.match(/([+−-]\s?\$?\d[\d.,]*|\$\d[\d.,]*)/); if(m) _at(x,y,m[0].replace(/\s/g,''),col); notaPush({kind:'info',text:s,col}); }; }
+{ const _ts=toast; toast=function(title,text){ _ts(title,text); notaPush({kind:'concepto',title,text}); }; }
+{ const _slN=startLevel; startLevel=function(li){ _slN(li); NOTA.q=[]; NOTA.cur=null; NOTA.pin=false; const el=document.getElementById('nota'); if(el){ el.hidden=true; el.classList.remove('pinned'); } }; }
 
 /* ================= DIPLOMAS v2: diseño de certificado de expedición (cumbre + sendero + parche) ================= */
 // Tokens por ruta: tinta, acento, acento claro, texto, papel, y la paleta de la ilustración (cielo arriba, cielo abajo, sol, 4 planos de montaña lejos→cerca)
